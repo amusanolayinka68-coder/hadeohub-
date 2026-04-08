@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadeolla — Sales & Visibility Strategist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --pink:#E91E8C; --black:#0D0D0D; --lpink:#FFF0F8;
+  --white:#ffffff; --off:#F9F9F9; --mid:#666666;
+  --light:#EEEEEE; --dark:#1A1A1A;
+}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--black);line-height:1.65;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+
+/* ── NAV ─────────────────────────────────── */
+nav{
+  background:var(--white); border-bottom:1px solid var(--light);
+  padding:18px 7%; display:flex; justify-content:space-between; align-items:center;
+  position:sticky; top:0; z-index:100;
+}
+.nav-logo{font-weight:900;font-size:1.05rem;letter-spacing:.3px;}
+.nav-logo span{color:var(--pink);}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--mid);}
+.nav-links a:hover{color:var(--black);}
+.nav-cta{
+  background:var(--black)!important; color:var(--white)!important;
+  padding:10px 24px; border-radius:4px; font-weight:700!important;
+  font-size:.83rem!important; letter-spacing:.3px;
+}
+
+/* ── HERO ────────────────────────────────── */
+.hero{
+  background:var(--black);
+  padding:80px 7% 72px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  min-height:88vh;
+}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:56px 6%;}
+  .hero-img-col{order:-1;}
+}
+.hero-label{
+  display:inline-block; color:var(--pink);
+  font-size:.72rem; font-weight:700; letter-spacing:2.5px;
+  text-transform:uppercase; margin-bottom:20px;
+  border:1px solid rgba(233,30,140,.3); padding:5px 14px; border-radius:2px;
+}
+.hero h1{
+  color:var(--white); font-size:clamp(2rem,4vw,3rem);
+  font-weight:900; line-height:1.1; margin-bottom:18px;
+}
+.hero h1 em{
+  font-style:normal; color:var(--pink);
+  display:block;
+}
+.hero-sub{
+  color:#999; font-size:1rem; line-height:1.8;
+  max-width:480px; margin-bottom:36px;
+}
+.hero-sub strong{color:var(--white);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--pink); color:var(--white);
+  padding:14px 30px; border-radius:4px;
+  font-weight:700; font-size:.9rem;
+  display:inline-block; letter-spacing:.2px;
+}
+.btn-secondary{
+  border:1.5px solid rgba(255,255,255,.2); color:var(--white);
+  padding:14px 30px; border-radius:4px;
+  font-weight:500; font-size:.9rem;
+  display:inline-block;
+}
+.btn-primary:hover{background:#c8177a;}
+.btn-secondary:hover{border-color:rgba(255,255,255,.5);}
+.btn-dark{
+  background:var(--black); color:var(--white);
+  padding:13px 28px; border-radius:4px;
+  font-weight:700; font-size:.9rem;
+  display:inline-block; border:1.5px solid var(--black);
+}
+.btn-outline-dark{
+  border:1.5px solid var(--black); color:var(--black);
+  padding:13px 28px; border-radius:4px;
+  font-weight:600; font-size:.9rem;
+  display:inline-block;
+}
+.btn-dark:hover{background:#222;}
+.btn-outline-dark:hover{background:var(--black);color:var(--white);}
+
+/* Hero image column */
+.hero-img-col{position:relative;}
+.hero-img-wrap{
+  border-radius:16px; overflow:hidden;
+  aspect-ratio:4/5; position:relative;
+  border:2px solid rgba(233,30,140,.25);
+}
+.hero-img-wrap img{
+  width:100%; height:100%; object-fit:cover; object-position:center top;
+}
+.hero-img-badge{
+  position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+  background:rgba(13,13,13,.9); backdrop-filter:blur(8px);
+  border:1px solid rgba(233,30,140,.4);
+  padding:12px 22px; border-radius:8px;
+  text-align:center; white-space:nowrap;
+}
+.hero-img-badge p{color:var(--white);font-weight:700;font-size:.85rem;}
+.hero-img-badge span{color:var(--pink);font-size:.75rem;font-weight:500;display:block;margin-top:2px;}
+
+/* ── PROOF BAR ───────────────────────────── */
+.proof-bar{
+  background:var(--pink); padding:22px 7%;
+  display:flex; justify-content:center;
+  gap:52px; flex-wrap:wrap;
+}
+.proof-item{text-align:center;color:var(--white);}
+.proof-num{font-size:1.7rem;font-weight:900;}
+.proof-label{font-size:.72rem;opacity:.88;margin-top:3px;font-weight:500;}
+
+/* ── SECTION BASE ────────────────────────── */
+.section{padding:80px 7%;}
+.section-inner{max-width:900px;margin:0 auto;}
+.s-label{
+  color:var(--pink); font-size:.7rem; font-weight:700;
+  letter-spacing:2.5px; text-transform:uppercase; margin-bottom:10px;
+  display:block;
+}
+.s-title{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:900;line-height:1.15;margin-bottom:14px;}
+.s-desc{color:var(--mid);font-size:.97rem;line-height:1.8;max-width:600px;}
+.divider{width:48px;height:3px;background:var(--pink);margin:18px 0;}
+
+/* ── WHO I HELP ──────────────────────────── */
+.who-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;margin-top:40px;
+}
+.who-item{
+  background:var(--white); border:1px solid var(--light);
+  border-radius:8px; padding:18px 22px;
+  display:flex; align-items:flex-start; gap:14px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.who-item:hover{border-color:var(--pink);box-shadow:0 4px 20px rgba(233,30,140,.08);}
+.who-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--pink);flex-shrink:0;margin-top:7px;
+}
+.who-item p{font-size:.9rem;line-height:1.6;color:var(--dark);}
+
+/* ── OFFER CARDS ─────────────────────────── */
+.offers-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;margin-top:48px;
+}
+.offer-card{
+  border:1.5px solid var(--light); border-radius:12px;
+  padding:28px 24px; position:relative;
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+  display:flex; flex-direction:column;
+}
+.offer-card:hover{
+  border-color:var(--pink); transform:translateY(-4px);
+  box-shadow:0 12px 36px rgba(233,30,140,.1);
+}
+.offer-card.featured{
+  background:var(--black); border-color:var(--pink);
+}
+.featured-tag{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--pink);color:var(--white);
+  font-size:.7rem;font-weight:700;padding:4px 14px;border-radius:20px;
+  white-space:nowrap;letter-spacing:.5px;
+}
+.oc-num{font-size:.7rem;font-weight:700;letter-spacing:1.5px;color:var(--pink);margin-bottom:12px;}
+.oc-title{font-size:1.02rem;font-weight:800;margin-bottom:8px;line-height:1.3;}
+.offer-card.featured .oc-title{color:var(--white);}
+.oc-desc{font-size:.86rem;line-height:1.65;color:var(--mid);margin-bottom:20px;flex:1;}
+.offer-card.featured .oc-desc{color:rgba(255,255,255,.65);}
+.oc-price{font-size:1.05rem;font-weight:900;color:var(--pink);margin-bottom:18px;}
+.oc-cta{
+  display:block;text-align:center;padding:11px 16px;border-radius:4px;
+  font-size:.83rem;font-weight:700;border:1.5px solid var(--black);
+  color:var(--black); transition:all .2s;
+}
+.oc-cta:hover{background:var(--black);color:var(--white);}
+.offer-card.featured .oc-cta{
+  border-color:var(--pink);background:var(--pink);color:var(--white);
+}
+.offer-card.featured .oc-cta:hover{background:#c8177a;}
+
+/* ── OFFER DETAIL SECTIONS ───────────────── */
+.offer-detail{padding:72px 7%;border-bottom:1px solid var(--light);}
+.offer-detail:nth-child(even){background:var(--off);}
+.od-inner{max-width:840px;margin:0 auto;}
+.od-badge{
+  display:inline-block;background:var(--pink);color:var(--white);
+  font-size:.68rem;font-weight:700;letter-spacing:1.5px;
+  padding:5px 14px;border-radius:2px;text-transform:uppercase;margin-bottom:20px;
+}
+.od-title{font-size:clamp(1.55rem,2.8vw,2rem);font-weight:900;margin-bottom:8px;line-height:1.2;}
+.od-price{font-size:1.35rem;font-weight:900;color:var(--pink);margin-bottom:16px;}
+.od-price span{font-size:.9rem;color:var(--mid);font-weight:400;}
+.od-desc{font-size:.97rem;color:var(--mid);line-height:1.82;margin-bottom:32px;max-width:680px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:28px;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+.col-head{
+  font-size:.75rem;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;margin-bottom:14px;
+  padding-bottom:8px;border-bottom:2px solid var(--pink);
+}
+.col-head.b{border-bottom-color:var(--black);}
+.inc-list{list-style:none;}
+.inc-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:13px;font-size:.9rem;line-height:1.55;
+}
+.inc-list li::before{
+  content:''; width:6px;height:6px;border-radius:50%;
+  background:var(--pink);flex-shrink:0;margin-top:7px;
+}
+.chk-list{list-style:none;}
+.chk-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  margin-bottom:14px;font-size:.9rem;line-height:1.55;
+}
+.chk{
+  width:20px;height:20px;border-radius:3px;
+  background:var(--black);display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;margin-top:2px;
+}
+.chk svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.info-box{
+  background:var(--lpink);border-radius:10px;
+  padding:28px 30px;margin:24px 0;border-left:4px solid var(--pink);
+}
+.info-box h4{font-size:.75rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px;}
+.info-box p{font-size:.92rem;color:var(--mid);line-height:1.8;margin-bottom:10px;}
+.info-box p:last-child{margin-bottom:0;}
+.dark-box{background:var(--black);border-radius:10px;padding:28px 30px;margin:24px 0;}
+.dark-box h4{color:var(--pink);font-size:.75rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px;}
+.dark-box p{font-size:.92rem;color:#aaa;line-height:1.8;margin-bottom:10px;}
+.dark-box p strong{color:var(--white);}
+.process-list{list-style:none;counter-reset:pr;}
+.process-list li{
+  counter-increment:pr;display:flex;gap:16px;
+  margin-bottom:18px;font-size:.92rem;line-height:1.65;
+}
+.process-list li::before{
+  content:counter(pr,'0' decimal);
+  background:var(--pink);color:var(--white);
+  font-size:.75rem;font-weight:700;
+  width:26px;height:26px;min-width:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.od-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+
+/* ── DISCOVERY CALL ──────────────────────── */
+.discovery{background:var(--black);padding:72px 7%;text-align:center;}
+.discovery h2{color:var(--white);font-size:clamp(1.4rem,2.8vw,2rem);font-weight:900;margin-bottom:12px;}
+.discovery p{color:#888;font-size:.97rem;max-width:520px;margin:0 auto 36px;line-height:1.8;}
+.call-card{
+  max-width:640px;margin:0 auto;
+  background:#141414;border-radius:14px;
+  padding:36px;border:1px solid #2a2a2a;text-align:left;
+}
+.call-card-title{color:var(--white);font-size:1.05rem;font-weight:800;margin-bottom:6px;}
+.call-card-sub{color:#666;font-size:.85rem;line-height:1.65;margin-bottom:18px;}
+.call-meta{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px;}
+.call-meta span{color:#888;font-size:.82rem;}
+.call-hr{border:none;border-top:1px solid #222;margin:20px 0;}
+.call-note{
+  background:#0d0d0d;border-radius:8px;padding:14px 18px;
+  margin-bottom:22px;font-size:.82rem;color:#666;line-height:1.65;
+}
+.call-note strong{color:var(--pink);}
+.call-btn{
+  display:block;background:var(--pink);color:var(--white);
+  padding:15px;border-radius:6px;font-weight:700;font-size:.92rem;
+  text-align:center;margin-bottom:12px;
+}
+.call-btn:hover{background:#c8177a;}
+.call-or{text-align:center;color:#444;font-size:.8rem;margin:10px 0;}
+.call-alt{
+  display:block;border:1px solid #2a2a2a;color:#888;
+  padding:13px;border-radius:6px;font-size:.85rem;text-align:center;
+}
+.call-alt:hover{border-color:var(--pink);color:var(--white);}
+
+/* ── SPEAKING ────────────────────────────── */
+.speak-card{
+  background:var(--off);border-radius:10px;
+  padding:28px 32px;margin-bottom:18px;
+  border-top:3px solid var(--pink);
+}
+.speak-card h3{font-size:1rem;font-weight:800;margin-bottom:10px;}
+.speak-card p{font-size:.9rem;color:var(--mid);line-height:1.75;margin-bottom:14px;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.pill{
+  background:var(--lpink);color:var(--pink);
+  font-size:.72rem;font-weight:600;padding:5px 14px;
+  border-radius:20px;border:1px solid rgba(233,30,140,.2);
+}
+
+/* ── COLLABS ─────────────────────────────── */
+.collab-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;margin-top:36px;
+}
+.collab-card{
+  border:1.5px solid var(--light);border-radius:10px;
+  padding:24px;position:relative;overflow:hidden;
+}
+.collab-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--pink);
+}
+.collab-card h3{font-size:.95rem;font-weight:800;margin-bottom:10px;}
+.collab-card p{font-size:.85rem;color:var(--mid);line-height:1.7;}
+
+/* ── TESTIMONIALS ────────────────────────── */
+.testi-section{background:var(--black);padding:80px 7%;}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;margin-top:48px;
+}
+.testi-card{background:#141414;border-radius:10px;padding:28px;border-top:3px solid var(--pink);}
+.testi-quote{color:var(--pink);font-size:2.5rem;font-weight:900;line-height:.7;margin-bottom:12px;}
+.testi-text{font-size:.9rem;line-height:1.8;color:#ccc;font-style:italic;margin-bottom:20px;}
+.testi-row{display:flex;align-items:center;gap:12px;}
+.testi-av{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--pink);color:var(--white);
+  font-weight:700;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.testi-name{color:var(--white);font-weight:700;font-size:.86rem;}
+.testi-role{color:#555;font-size:.77rem;margin-top:2px;}
+
+/* ── NEWSLETTER ──────────────────────────── */
+.newsletter{background:var(--pink);padding:72px 7%;text-align:center;}
+.newsletter h2{color:var(--white);font-size:clamp(1.3rem,2.8vw,1.8rem);font-weight:900;margin-bottom:10px;line-height:1.3;}
+.newsletter .nl-sub{color:rgba(255,255,255,.85);font-size:.97rem;max-width:480px;margin:0 auto 10px;line-height:1.8;}
+.newsletter .nl-freebie{
+  display:inline-block;background:rgba(255,255,255,.15);
+  color:var(--white);font-size:.8rem;font-weight:600;
+  padding:6px 16px;border-radius:20px;margin-bottom:30px;border:1px solid rgba(255,255,255,.3);
+}
+.nl-form{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+.nl-form input{
+  padding:13px 18px;border:none;border-radius:4px;
+  font-size:.9rem;font-family:inherit;outline:none;width:100%;
+}
+.nl-form button{
+  background:var(--black);color:var(--white);padding:14px;
+  border:none;border-radius:4px;font-weight:700;font-size:.9rem;
+  cursor:pointer;font-family:inherit;letter-spacing:.5px;
+}
+.nl-form button:hover{background:#222;}
+
+/* ── FOOTER ──────────────────────────────── */
+footer{background:#0A0A0A;padding:52px 7% 28px;}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:44px;padding-bottom:32px;border-bottom:1px solid #181818;
+}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr;gap:28px;}}
+.footer-brand-name{color:var(--white);font-weight:900;font-size:1rem;margin-bottom:8px;}
+.footer-brand-name span{color:var(--pink);}
+.footer-brand p{color:#555;font-size:.83rem;line-height:1.75;max-width:280px;margin-bottom:20px;}
+.social-links{display:flex;gap:12px;}
+.social-link{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid #2a2a2a;color:#777;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;transition:all .2s;
+}
+.social-link:hover{border-color:var(--pink);color:var(--pink);}
+.footer-col h4{
+  color:var(--pink);font-size:.7rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;
+}
+.footer-col a,.footer-col p{
+  display:block;color:#666;font-size:.83rem;
+  margin-bottom:8px;text-decoration:none;
+}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{
+  padding-top:22px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:8px;
+}
+.footer-bottom p{color:#333;font-size:.78rem;}
+.footer-bottom a{color:var(--pink);font-size:.78rem;}
+
+/* ── FLOAT BUTTON ────────────────────────── */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;
+  background:#25D366;color:var(--white);
+  width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;z-index:999;
+  box-shadow:0 4px 20px rgba(37,211,102,.35);
+  font-size:1.4rem;
+}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media(max-width:768px){
+  nav{flex-direction:column;gap:12px;}
+  .nav-links{gap:16px;}
+  .proof-bar{gap:24px;}
+  .section{padding:60px 5%;}
+  .offer-detail{padding:56px 5%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HADEOLLA <span>&#183;</span></div>
+  <div class="nav-links">
+    <a href="#work-with-me">Work With Me</a>
+    <a href="#speaking">Speaking</a>
+    <a href="#newsletter">Newsletter</a>
+    <a href="https://wa.me/2349167273621?text=DM%20STRATEGY" class="nav-cta">DM: STRATEGY</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text-col">
+    <span class="hero-label">Sales &amp; Visibility Strategist</span>
+    <h1>
+      Build Visibility.
+      Establish Authority.
+      <em>Drive Real Sales.</em>
+    </h1>
+    <p class="hero-sub">
+      I'm <strong>Amusan Adeola (Hadeolla)</strong> — a Sales &amp; Visibility Strategist working with creatives and small brands to turn their content into a consistent client acquisition system.
+    </p>
+    <p class="hero-sub" style="margin-top:-14px;">
+      I use my <strong>Content-to-Cash Method</strong> to help you go from random posting to clear visibility and actual sales — without the guesswork.
+    </p>
+    <div class="hero-btns">
+      <a href="#work-with-me" class="btn-primary">Explore Ways We Can Work Together</a>
+      <a href="#discovery-call" class="btn-secondary">Book a Discovery Call</a>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <div class="hero-img-wrap">
+      <!-- HERO PHOTO: Save blue dress photo as "hadeolla_hero.jpg" in the same folder -->
+      <img src="hadeolla_hero.jpg" alt="Amusan Adeola — Sales & Visibility Strategist" style="width:100%;height:100%;object-fit:cover;object-position:center top;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div style="display:none;width:100%;min-height:480px;background:linear-gradient(145deg,#1a1a1a,#2d0d1a);align-items:center;justify-content:center;flex-direction:column;">
+        <span style="color:var(--pink);font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Save photo as</span>
+        <p style="color:#666;font-size:.8rem;margin-top:6px;"><strong style="color:#aaa;">hadeolla_hero.jpg</strong></p>
+      </div>
+    </div>
+    <div class="hero-img-badge">
+      <p>Helping you go from invisible to consistently booked.</p>
+      <span>Amusan Adeola &#183; @hadeohub</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item"><div class="proof-num">200+</div><div class="proof-label">Brands Helped Grow</div></div>
+  <div class="proof-item"><div class="proof-num">4</div><div class="proof-label">Strategic Ways to Work Together</div></div>
+  <div class="proof-item"><div class="proof-num">June 2026</div><div class="proof-label">Next Free Training Cohort</div></div>
+  <div class="proof-item"><div class="proof-num">1 Method</div><div class="proof-label">Content-to-Cash</div></div>
+</div>
+
+<!-- WHO I HELP -->
+<section class="section" style="background:var(--off);">
+  <div class="section-inner">
+    <span class="s-label">Who This Is For</span>
+    <h2 class="s-title">You're in the Right Place If...</h2>
+    <div class="divider"></div>
+    <p class="s-desc">You are a creative, service provider, or small business owner who is ready to stop guessing and start growing with strategy.</p>
+    <div class="who-grid">
+      <div class="who-item"><div class="who-dot"></div><p>You're posting consistently but nobody seems to be buying, reaching out, or enquiring</p></div>
+      <div class="who-item"><div class="who-dot"></div><p>You're not sure how to talk about your offer without feeling salesy or awkward</p></div>
+      <div class="who-item"><div class="who-dot"></div><p>You want to build a brand people actually trust — not just a page with numbers</p></div>
+      <div class="who-item"><div class="who-dot"></div><p>You're getting engagement but somehow it's still not converting into actual money</p></div>
+      <div class="who-item"><div class="who-dot"></div><p>You want more clarity on your content, your offers, and where you're actually going</p></div>
+      <div class="who-item"><div class="who-dot"></div><p>You're tired of trying tips that don't seem to work and you're ready for real strategy</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER CARDS OVERVIEW -->
+<section id="work-with-me" class="section">
+  <div class="section-inner">
+    <span class="s-label">Work With Hadeolla</span>
+    <h2 class="s-title">What Would You Like to Work On?</h2>
+    <div class="divider"></div>
+    <p class="s-desc">Click the option that fits your current situation to see full details below.</p>
+    <div class="offers-grid">
+      <a href="#strategy-session" class="offer-card">
+        <div class="oc-num">OFFER 01</div>
+        <div class="oc-title">Strategy &amp; Clarity Session</div>
+        <div class="oc-desc">45 minutes to fix your content, clarify your offer, and map your next 30 days. You come in confused, and leave with a clear plan you can actually follow.</div>
+        <div class="oc-price">&#8358;10,000</div>
+        <span class="oc-cta">View Details &#8594;</span>
+      </a>
+      <a href="#mentorship" class="offer-card featured">
+        <div class="featured-tag">Most Popular</div>
+        <div class="oc-num">OFFER 02</div>
+        <div class="oc-title">The Visibility Mentorship</div>
+        <div class="oc-desc">3 months of guided strategy, weekly accountability, and hands-on support. We build your visibility together and work towards converting your audience into paying clients.</div>
+        <div class="oc-price">&#8358;75,000 / 3 months</div>
+        <span class="oc-cta">View Details &#8594;</span>
+      </a>
+      <a href="#cohort" class="offer-card">
+        <div class="oc-num">OFFER 03</div>
+        <div class="oc-title">June SMM Cohort</div>
+        <div class="oc-desc">Free 4-week social media management training. 50 spots only. Applications open May 1st — don't miss it.</div>
+        <div class="oc-price">FREE</div>
+        <span class="oc-cta">View Details &#8594;</span>
+      </a>
+      <a href="#speaking" class="offer-card">
+        <div class="oc-num">OFFER 04</div>
+        <div class="oc-title">Speaking &amp; Training</div>
+        <div class="oc-desc">Invite Hadeolla to speak at your event, train your team, or host a workshop for your community or organisation.</div>
+        <div class="oc-price">Enquire for Pricing</div>
+        <span class="oc-cta">View Details &#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER 01: STRATEGY SESSION -->
+<section id="strategy-session" class="offer-detail">
+  <div class="od-inner">
+    <div class="od-badge">Offer 01</div>
+    <h2 class="od-title">Strategy &amp; Clarity Session</h2>
+    <div class="od-price">&#8358;10,000 <span>/ one-time · 45 minutes · Recorded</span></div>
+    <p class="od-desc">A focused one-on-one session where you bring your biggest content or brand challenge and we work through it together. You come in feeling stuck, and leave with a clear 30-day action plan, refined offer positioning, and clarity on the exact things holding your growth back.</p>
+    <div class="two-col">
+      <div>
+        <div class="col-head">What's Included</div>
+        <ul class="inc-list">
+          <li>Full audit of your current social media and content</li>
+          <li>Offer positioning review — how you communicate what you sell</li>
+          <li>Clear 30-day content action plan built around your goals</li>
+          <li>Identification of the growth blockers holding you back</li>
+          <li>Session recording sent to you within 24 hours</li>
+          <li>48-hour follow-up window for questions after delivery</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head b">Book This Session If...</div>
+        <ul class="chk-list">
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You are posting but getting zero DMs, enquiries, or sales</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You don't know how to talk about your offer with confidence</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You want expert eyes on your brand in under an hour</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You've been showing up online but have nothing to show for it</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You need a clear, executable plan — not more free tips</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      <h4>The Process</h4>
+      <p>After payment, I'll send you a short brand questionnaire to fill in before we meet. This just means we spend every minute of your 45 minutes actually solving the right things — not figuring out the basics.</p>
+      <p>We meet on Zoom or WhatsApp video. You bring your challenges — I bring clarity, positioning strategy, and a plan you can execute right away. The recording and your plan document are sent to you within 24 hours.</p>
+    </div>
+    <div class="od-cta-row">
+      <a href="https://wa.me/2349167273621?text=DM%20STRATEGY%20-%20I%20want%20to%20book%20a%20Strategy%20Session" class="btn-primary">Send me 'STRATEGY' on WhatsApp to book your session — &#8358;10,000</a>
+      <a href="#discovery-call" class="btn-outline-dark">Book a Discovery Call First</a>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER 02: MENTORSHIP -->
+<section id="mentorship" class="offer-detail">
+  <div class="od-inner">
+    <div class="od-badge">Offer 02 — Most Popular</div>
+    <h2 class="od-title">The Visibility Mentorship</h2>
+    <div class="od-price">&#8358;75,000 <span>for 3 months · &#8358;25,000/month</span></div>
+    <p class="od-desc">A 3-month guided mentorship for brand owners and aspiring strategists who are ready to build their content system, grow their visibility, and start converting their audience into paying clients — with direct accountability and support from Hadeolla throughout.</p>
+    <div class="two-col">
+      <div>
+        <div class="col-head">What's Included</div>
+        <ul class="inc-list">
+          <li>Weekly 30-minute check-in calls (12 total across 3 months)</li>
+          <li>WhatsApp support Monday–Friday for questions and reviews</li>
+          <li>Monthly 45-minute deep-dive strategy session</li>
+          <li>Monthly content calendar reviewed and optimised</li>
+          <li>Caption and post reviews on request (up to 3 per week)</li>
+          <li>Offer review and positioning refinement</li>
+          <li>Templates, frameworks, and worksheets included</li>
+          <li>Real accountability — you are held to your own plan</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head b">This Mentorship Is For You If...</div>
+        <ul class="chk-list">
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You know what to do but keep getting stuck in execution</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You want someone reviewing and guiding your progress monthly</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You are building your brand or SMM career and want to grow fast</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You want real accountability — not a course you never finish</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You are committed to building something real over 3 months</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dark-box">
+      <h4>What to Expect Over 3 Months</h4>
+      <p><strong>Month 1 — Foundation:</strong> Audit your brand, clarify your niche, nail your offer positioning, and build your content strategy from the ground up.</p>
+      <p><strong>Month 2 — Visibility:</strong> Implement, refine, and grow your audience intentionally. Build your lead generation system with expert review at every step.</p>
+      <p><strong>Month 3 — Sales Activation:</strong> Turn visibility into revenue. DM funnels, CTAs, launch content, and conversion strategy — so you end the 3 months making money.</p>
+    </div>
+    <div class="info-box">
+      <h4>The Process</h4>
+      <p>Send 'MENTORSHIP' on WhatsApp. I'll send you a short application form — just so I can make sure this is genuinely the right fit for where you are right now. Once you're accepted, you pay the first month and we schedule your onboarding call within 48 hours.</p>
+      <p>I keep mentorship spots to a maximum of 5 per quarter — because the quality of support matters more than the volume.</p>
+    </div>
+    <div class="od-cta-row">
+      <a href="https://wa.me/2349167273621?text=DM%20MENTORSHIP%20-%20I%20want%20to%20apply%20for%20the%20Visibility%20Mentorship" class="btn-primary">Send 'MENTORSHIP' on WhatsApp and I'll send you the details to apply</a>
+      <a href="#discovery-call" class="btn-outline-dark">Book a Discovery Call First</a>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER 03: COHORT -->
+<section id="cohort" class="offer-detail">
+  <div class="od-inner">
+    <div class="od-badge">Offer 03 — Free Training</div>
+    <h2 class="od-title">The June SMM Cohort</h2>
+    <div class="od-price" style="color:var(--black);">FREE <span style="color:var(--pink);">— 50 spots only · Applications open May 1st</span></div>
+    <p class="od-desc">Every June — my birthday month — I open a free training cohort as a gift to my community. This is a 4-week Social Media Management training that gives you the real skills, strategy, and frameworks to manage social media confidently — for your own brand or as a paid career.</p>
+    <div class="two-col">
+      <div>
+        <div class="col-head">4-Week Curriculum</div>
+        <ul class="inc-list">
+          <li><strong>Week 1:</strong> Foundations of SMM — what it is, how it works for business, page audit framework</li>
+          <li><strong>Week 2:</strong> Positioning &amp; Content Strategy — audience clarity, content pillars, 30-day calendar</li>
+          <li><strong>Week 3:</strong> Lead Generation &amp; Monetization — CTAs, DM funnels, turning followers into buyers</li>
+          <li><strong>Week 4:</strong> Execution &amp; Graduation — case study building, portfolio, Q&amp;A, and upsell introduction</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head b">Join This Cohort If...</div>
+        <ul class="chk-list">
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You want to learn SMM from someone who has done it for 200+ brands</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You are a business owner who wants to manage your content confidently</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You want to start or grow a career as a social media manager</li>
+          <li><div class="chk"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>You are ready to show up, do the tasks, and apply what you learn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      <h4>Timeline</h4>
+      <p><strong>April 2026:</strong> Cohort announced. Waitlist open now.</p>
+      <p><strong>May 1st:</strong> Applications open. 50 spots — first come, first considered.</p>
+      <p><strong>May 20th:</strong> Applications close. Accepted participants announced May 28th.</p>
+      <p><strong>June 1st:</strong> Cohort begins. Week 1 drops at 9am in the WhatsApp group.</p>
+      <p><strong>June 28th:</strong> Graduation + introduction to paid continuation options.</p>
+    </div>
+    <div class="od-cta-row">
+      <a href="https://wa.me/2349167273621?text=COHORT%20-%20I%20want%20to%20join%20the%20June%202026%20SMM%20Cohort%20waitlist" class="btn-primary">Join the Waitlist — Send 'COHORT' on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVERY CALL -->
+<section id="discovery-call" class="discovery">
+  <span class="s-label" style="color:var(--pink);">Free 15-Minute Call</span>
+  <h2>Not Sure Which Option Is Right for You?</h2>
+  <p>Book a free 15-minute discovery call. We'll just talk — about where you are, what you're working on, and which option makes the most sense for you right now. No pressure, no pitch. Just an honest conversation.</p>
+  <div class="call-card">
+    <div class="call-card-title">Discovery Call with Hadeolla</div>
+    <div class="call-card-sub">A 15-minute call to understand where you are and help you figure out your best next step. That's it.</div>
+    <div class="call-meta">
+      <span>&#128337; 15 minutes</span>
+      <span>&#127760; WhatsApp or Zoom</span>
+      <span>&#128205; Lagos / Virtual</span>
+    </div>
+    <hr class="call-hr">
+    <div class="call-note">
+      <strong>Quick note:</strong> Please only book if you intend to show up. If something comes up and you need to cancel, just send a WhatsApp message at least 24 hours before — that's all I ask.
+    </div>
+    <a href="https://wa.me/2349167273621?text=DISCOVERY%20CALL%20-%20I%20want%20to%20book%20a%2015%20minute%20call%20with%20Hadeolla" class="call-btn">Send 'DISCOVERY CALL' on WhatsApp and I'll share available time slots</a>
+    <div class="call-or">— or reach me by email —</div>
+    <a href="mailto:amusanolayinka68@gmail.com?subject=Discovery%20Call%20Request" class="call-alt">amusanolayinka68@gmail.com</a>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking" class="section">
+  <div class="section-inner">
+    <span class="s-label">Speaking &amp; Training</span>
+    <h2 class="s-title">Invite Hadeolla to Speak,<br>Train, or Partner With You</h2>
+    <div class="divider"></div>
+    <p class="s-desc">Available for keynote speaking, team training, panel sessions, workshops, and brand collaborations that genuinely serve her audience of creatives, brand builders, and small business owners.</p>
+    <!-- SPEAKING PHOTO: Save teaching group photo as "hadeolla_speaking.jpg" -->
+    <div style="margin-top:36px;margin-bottom:28px;border-radius:12px;overflow:hidden;max-height:400px;">
+      <img src="hadeolla_speaking.jpg" alt="Hadeolla teaching at a workshop" style="width:100%;height:400px;object-fit:cover;object-position:center 30%;" onerror="this.style.display='none';">
+    </div>
+    <div style="margin-top:0;">
+      <div class="speak-card">
+        <h3>Speaking Engagements &amp; Panel Sessions</h3>
+        <p>Hadeolla brings practical, experience-driven insights from managing 200+ brands to every stage. She speaks on topics that help business owners take real action — not just feel inspired.</p>
+        <div class="pills">
+          <span class="pill">Content Strategy</span>
+          <span class="pill">Brand Visibility</span>
+          <span class="pill">Selling on Social Media</span>
+          <span class="pill">The Content-to-Cash Method</span>
+          <span class="pill">Building a Personal Brand</span>
+          <span class="pill">Launch Strategy</span>
+          <span class="pill">Social Media Management</span>
+          <span class="pill">Women in Business</span>
+        </div>
+      </div>
+      <div class="speak-card">
+        <h3>Team Training &amp; Workshops</h3>
+        <p>Equip your team, community, or event audience with practical content and social media skills they can implement immediately. Available virtually and in-person in Lagos. Formats: half-day workshop, full-day intensive, or multi-session programme tailored to your goals.</p>
+      </div>
+    </div>
+    <div style="background:var(--lpink);border-radius:10px;padding:26px 30px;margin-top:20px;">
+      <p style="font-size:.92rem;color:var(--dark);line-height:1.8;margin-bottom:16px;">To discuss a speaking engagement or team training, send a message with your event details, audience size, and preferred date.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://wa.me/2349167273621?text=SPEAKING%20-%20I%20want%20to%20invite%20Hadeolla%20to%20speak%20at%20my%20event" class="btn-primary">Send 'SPEAKING' on WhatsApp with your event details</a>
+        <a href="mailto:amusanolayinka68@gmail.com?subject=Speaking%20Enquiry" class="btn-outline-dark">Send an Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATIONS -->
+<section class="section" style="background:var(--off);">
+  <div class="section-inner">
+    <span class="s-label">Brand Collaborations</span>
+    <h2 class="s-title">Let's Build Something Together</h2>
+    <div class="divider"></div>
+    <p class="s-desc">Open to collaborations that genuinely serve creatives, brand builders, and small business owners in Nigeria.</p>
+    <div class="collab-grid">
+      <div class="collab-card">
+        <h3>Brand Partnerships</h3>
+        <p>Tools, platforms, and products that help small businesses or content creators can reach Hadeolla's audience across Instagram, LinkedIn, and WhatsApp.</p>
+      </div>
+      <div class="collab-card">
+        <h3>Guest Features</h3>
+        <p>Podcast interviews, newsletter features, live sessions, webinars, YouTube collabs, and cross-promotions with aligned brands targeting the same audience.</p>
+      </div>
+      <div class="collab-card">
+        <h3>Community Events</h3>
+        <p>Co-host workshops, online training, or community events. Hadeolla can serve as facilitator, trainer, or co-presenter for events targeting small brands and creatives.</p>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:22px 28px;background:var(--white);border-radius:10px;border-left:4px solid var(--pink);">
+      <p style="font-size:.9rem;color:var(--mid);margin-bottom:14px;">Send a message with your brand, audience, and proposed collaboration idea.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://wa.me/2349167273621?text=COLLAB%20-%20I%20want%20to%20explore%20a%20collaboration%20with%20Hadeolla" class="btn-primary">Send 'COLLAB' on WhatsApp with your idea</a>
+        <a href="mailto:amusanolayinka68@gmail.com?subject=Collaboration%20Enquiry" class="btn-outline-dark">Send an Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div style="max-width:900px;margin:0 auto;">
+    <span class="s-label" style="color:var(--pink);">Client Wins</span>
+    <h2 class="s-title" style="color:var(--white);">Results That Speak</h2>
+    <div class="divider"></div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">The Strategy Session gave me more clarity in 45 minutes than months of scrolling for tips had. I finally knew what to post and why. My first DM from content came 5 days later.</div>
+        <div class="testi-row"><div class="testi-av">C</div><div><div class="testi-name">Chisom A.</div><div class="testi-role">Fashion Designer, Abuja</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">I joined the cohort not knowing much. I left with a full content strategy, my first case study, and the confidence to charge for my skills. Worth every minute.</div>
+        <div class="testi-row"><div class="testi-av">F</div><div><div class="testi-name">Fatimah K.</div><div class="testi-role">SMM Freelancer, Lagos</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Hadeolla doesn't just teach — she holds you accountable. The mentorship pushed me to actually execute. I went from 0 to 3 paying clients in my second month.</div>
+        <div class="testi-row"><div class="testi-av">T</div><div><div class="testi-name">Tosin B.</div><div class="testi-role">Online Coach, Lagos</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="newsletter">
+  <h2>Do You Read the Hadeolla Weekly Letter?</h2>
+  <p class="nl-sub">Every week I share one strategy, one insight, and one action step you can apply to your brand immediately. No fluff. Just the stuff that actually moves the needle.</p>
+  <span class="nl-freebie">FREE when you join: Content Audit Checklist</span>
+  <div class="nl-form">
+    <input type="text" placeholder="First name">
+    <input type="email" placeholder="Email address">
+    <input type="tel" placeholder="WhatsApp number (with country code)">
+    <button type="button">LET ME IN!</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">HADEOLLA <span>&#183;</span></div>
+      <p>Sales &amp; Visibility Strategist for Creatives &amp; Small Brands in Nigeria. Helping you turn content into consistent sales using the Content-to-Cash Method.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/hadeohub/" class="social-link" target="_blank">IG</a>
+        <a href="https://www.linkedin.com/in/amusan-adeola-2b3986298" class="social-link" target="_blank">in</a>
+        <a href="https://twitter.com/hadeolladigitals" class="social-link" target="_blank">X</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#strategy-session">Strategy Session</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#cohort">June Cohort</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#newsletter">Newsletter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <p>amusanolayinka68@gmail.com</p>
+      <p>09167273621</p>
+      <a href="https://instagram.com/hadeohub" target="_blank">@hadeohub (Instagram)</a>
+      <a href="https://www.linkedin.com/in/amusan-adeola-2b3986298" target="_blank">LinkedIn</a>
+      <a href="AgencyServices_HadeollaDigitals.html" style="color:var(--pink);margin-top:6px;">Visit Hadeolla Digitals Agency &#8594;</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Copyright &copy; Hadeolla 2026. All Rights Reserved.</p>
+    <p>Built with strategy. Not just design.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/2349167273621?text=DM%20STRATEGY%20-%20I%20found%20you%20through%20your%20website" class="wa-float">&#128172;</a>
+
+</body>
+</html>
